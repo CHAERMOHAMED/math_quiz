@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Math Quiz</h1>
+
+    <p id="question"></p>
+
+    <input type="number" id="answer-input" placeholder="Your answer">
+    <button id="submit-btn">Submit</button>
+
+    <p id="feedback"></p>
+    <p id="score">Score: 0</p>
+</div>
+
+<script>
+    const questionEl = document.getElementById('question');
+const answerInput = document.getElementById('answer-input');
+const submitBtn = document.getElementById('submit-btn');
+const feedback = document.getElementById('feedback');
+const scoreEl = document.getElementById('score');
+
+const totalQuestions = 10;
+
+let score = 0;
+let currentAnswer = 0;
+let questionCount = 0;
+
+// Generar preguntas fáciles
+function generateQuestion() {
+    if (questionCount >= totalQuestions) {
+        showFinalScore();
+        return;
+    }
+
+    const operators = ['+', '-', '*'];
+    const operator = operators[Math.floor(Math.random() * operators.length)];
+
+    let num1, num2;
+
+    if (operator === '+') {
+        num1 = Math.floor(Math.random() * 20) + 1;
+        num2 = Math.floor(Math.random() * 20) + 1;
+        currentAnswer = num1 + num2;
+
+    } else if (operator === '-') {
+        num1 = Math.floor(Math.random() * 20) + 1;
+        num2 = Math.floor(Math.random() * num1);
+        currentAnswer = num1 - num2;
+
+    } else {
+        num1 = Math.floor(Math.random() * 10) + 1;
+        num2 = Math.floor(Math.random() * 10) + 1;
+        currentAnswer = num1 * num2;
+    }
+
+    // 👇 SIN contador en la pregunta
+    questionEl.textContent = `${num1} ${operator} ${num2}`;
+
+    answerInput.value = '';
+    feedback.textContent = '';
+}
+
+// Verificar respuesta
+function checkAnswer() {
+    const userAnswer = parseInt(answerInput.value);
+
+    if (userAnswer === currentAnswer) {
+        feedback.textContent = '✅ Correct!';
+        score++;
+    } else {
+        feedback.textContent = `❌ Wrong! (${currentAnswer})`;
+    }
+
+    questionCount++;
+    scoreEl.textContent = `Score: ${score}`;
+
+    setTimeout(generateQuestion, 700);
+}
+
+// Nota final sobre 20
+function showFinalScore() {
+    const finalScore = Math.round((score / totalQuestions) * 20);
+
+    questionEl.textContent = "Quiz Finished 🎉";
+    feedback.textContent = `Final Score: ${finalScore} / 20`;
+
+    answerInput.style.display = "none";
+    submitBtn.style.display = "none";
+}
+
+// Click botón
+submitBtn.addEventListener('click', checkAnswer);
+
+// ENTER 🚀
+answerInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        checkAnswer();
+    }
+});
+
+// Cargar correctamente
+document.addEventListener("DOMContentLoaded", () => {
+    generateQuestion();
+});
+</script>
+</body>
+</html>
